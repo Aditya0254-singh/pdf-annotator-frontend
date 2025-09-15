@@ -1,69 +1,65 @@
-# React + TypeScript + Vite
+# PDF Annotator Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Overview
+This is the frontend for the PDF Annotator full-stack application.  
+It allows users to:
 
-Currently, two official plugins are available:
+- Register and log in using email/password (JWT-based authentication)
+- Upload PDF files
+- View PDFs with pagination and zoom support
+- Highlight text within PDFs
+- Persist and restore highlights from the backend
+- Manage all uploaded PDFs in a personal library dashboard
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## Expanding the ESLint configuration
+## Tech Stack
+- React + TypeScript (Vite)
+- react-pdf / pdfjs-dist for PDF rendering
+- Axios for API calls
+- JWT for authentication
+- TailwindCSS (optional styling)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Setup Instructions
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+1. Clone this repo:
+   ```bash
+   git clone https://github.com/Aditya0254-singh/pdf-annotator-frontend.git
+   cd pdf-annotator-frontend
+2. Install dependencies:
+   npm install
+3. Create a .env file (you can copy .env.example) with your backend API URL:
+   VITE_API_BASE_URL=http://localhost:4000/api
+4. Start the development server:
+   npm run dev
+5. Open in browser:
+   http://localhost:5173
+   
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Notes:
+-> Make sure your backend is running on http://localhost:4000 before starting the frontend.
+-> Each PDF is tracked with a UUID, and all highlights are stored per user account.
+---
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Test Login:
+If you don’t have an account, sign up via the frontend.
+Your JWT token will be saved in localStorage and used for all requests.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 🚀 Final Step: Push to GitHub
+
+Create a **new repo named `pdf-annotator-frontend`** on GitHub, then push your frontend code:
+
+```bash
+cd D:\pdf-annotator-backend\pdf-annotator-frontend
+
+git init
+git add .
+git commit -m "Initial frontend commit"
+git branch -M main
+git remote add origin https://github.com/<your-username>/pdf-annotator-frontend.git
+git push -u origin main
